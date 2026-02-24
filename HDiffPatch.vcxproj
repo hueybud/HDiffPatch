@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\..\Source\VSProps\Base.Macros.props" />
+  <Import Project="$(VSPropsDir)Base.Targets.props" />
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{B8F3C2A1-D4E5-4F6A-8B9C-0A1B2C3D4E5F}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="$(VSPropsDir)Configuration.StaticLibrary.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VSPropsDir)Base.props" />
+    <Import Project="$(VSPropsDir)ClDisableAllWarnings.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ExternalsDir)HDiffPatch;$(ExternalsDir)lzma\C;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="libHDiffPatch\HDiff\diff.cpp" />
+    <ClCompile Include="libHDiffPatch\HDiff\match_block.cpp" />
+    <ClCompile Include="libHDiffPatch\HDiff\private_diff\bytes_rle.cpp" />
+    <ClCompile Include="libHDiffPatch\HDiff\private_diff\compress_detect.cpp" />
+    <ClCompile Include="libHDiffPatch\HDiff\private_diff\match_inplace.cpp" />
+    <ClCompile Include="libHDiffPatch\HDiff\private_diff\suffix_string.cpp" />
+    <ClCompile Include="libHDiffPatch\HDiff\private_diff\libdivsufsort\divsufsort.cpp" />
+    <ClCompile Include="libHDiffPatch\HDiff\private_diff\libdivsufsort\divsufsort64.cpp" />
+    <ClCompile Include="libHDiffPatch\HDiff\private_diff\limit_mem_diff\adler_roll.c" />
+    <ClCompile Include="libHDiffPatch\HDiff\private_diff\limit_mem_diff\digest_matcher.cpp" />
+    <ClCompile Include="libHDiffPatch\HDiff\private_diff\limit_mem_diff\stream_serialize.cpp" />
+    <ClCompile Include="libHDiffPatch\HPatch\patch.c" />
+    <ClCompile Include="libHDiffPatch\HPatch\hpatch_mt\hpatch_mt.c" />
+    <ClCompile Include="libHDiffPatch\HPatch\hpatch_mt\_hpatch_mt.c" />
+    <ClCompile Include="libHDiffPatch\HPatch\hpatch_mt\_hcache_old_mt.c" />
+    <ClCompile Include="libHDiffPatch\HPatch\hpatch_mt\_hinput_mt.c" />
+    <ClCompile Include="libHDiffPatch\HPatch\hpatch_mt\_houtput_mt.c" />
+    <ClCompile Include="libHDiffPatch\HPatchLite\hpatch_lite.c" />
+    <ClCompile Include="libParallel\parallel_import_c.c" />
+    <!-- LZMA2 decompressor (sisong/lzma SDK) for old-format diff support -->
+    <ClCompile Include="$(ExternalsDir)lzma\C\Alloc.c" />
+    <ClCompile Include="$(ExternalsDir)lzma\C\CpuArch.c" />
+    <ClCompile Include="$(ExternalsDir)lzma\C\LzmaDec.c" />
+    <ClCompile Include="$(ExternalsDir)lzma\C\Lzma2Dec.c" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>
