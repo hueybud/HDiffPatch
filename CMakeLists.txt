@@ -44,7 +44,7 @@ target_include_directories(HDiffPatch PUBLIC
 
 # Suppress warnings from third-party code
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-  target_compile_options(HDiffPatch PRIVATE -w)
+  target_compile_options(HDiffPatch PRIVATE -w -fexceptions)
 endif()
 if(MSVC)
   target_compile_options(HDiffPatch PRIVATE /w)
